@@ -1,4 +1,4 @@
-﻿{
+{
   "name": "vuln-triage-copilot",
   "version": "1.0.0",
   "description": "Forge app for Jira and Rovo that triages security vulnerabilities with CVSS, OSV.dev and CISA KEV data.",

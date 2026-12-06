@@ -21,7 +21,9 @@ modules:
   rovo:agent:
     - key: vtc-agent
       name: Vuln Triage Copilot
-      description: Triages security issues in Jira. Scores CVEs and vulnerable packages, checks known exploitation, sets SLA deadlines and finds related work and runbooks.
+      description: Triages security issues in Jira. Scores CVEs and vulnerable
+        packages, checks known exploitation, sets SLA deadlines and finds
+        related work and runbooks.
       icon: resource:icons;shield.svg
       prompt: resource:agent-prompt;prompt.md
       conversationStarters:
@@ -62,7 +64,9 @@ modules:
       name: Analyse vulnerability issue
       function: analyseAction
       actionVerb: GET
-      description: Reads a Jira issue, finds CVE/GHSA ids, CVSS vectors and versioned packages, and returns risk score, severity, priority, SLA, fix advice, related issues and runbooks.
+      description: Reads a Jira issue, finds CVE/GHSA ids, CVSS vectors and versioned
+        packages, and returns risk score, severity, priority, SLA, fix advice,
+        related issues and runbooks.
       inputs:
         issueKey:
           title: Issue key
@@ -73,7 +77,9 @@ modules:
       name: Apply triage to issue
       function: applyAction
       actionVerb: UPDATE
-      description: Writes the triage result to a Jira issue - adds vuln labels, sets priority and due date from the SLA policy, and posts an explanation comment.
+      description: Writes the triage result to a Jira issue - adds vuln labels, sets
+        priority and due date from the SLA policy, and posts an explanation
+        comment.
       inputs:
         issueKey:
           title: Issue key
@@ -89,18 +95,22 @@ modules:
       name: Look up vulnerability
       function: lookupAction
       actionVerb: GET
-      description: Looks up a CVE id, GHSA id or package with version (lodash@4.17.20, requests==2.19.1) on OSV.dev and the CISA KEV list. Returns CVSS, exploitation status and fixed versions.
+      description: Looks up a CVE id, GHSA id or package with version (lodash@4.17.20,
+        requests==2.19.1) on OSV.dev and the CISA KEV list. Returns CVSS,
+        exploitation status and fixed versions.
       inputs:
         query:
           title: Vulnerability or package
           type: string
           required: true
-          description: A CVE id, GHSA id or package with version, for example CVE-2021-44228 or lodash@4.17.20.
+          description: A CVE id, GHSA id or package with version, for example
+            CVE-2021-44228 or lodash@4.17.20.
     - key: vtc-sla-report
       name: Vulnerability SLA report
       function: slaAction
       actionVerb: GET
-      description: Lists open vulnerability issues in a Jira project with risk, fix-by date and SLA status (breached, due soon, on track).
+      description: Lists open vulnerability issues in a Jira project with risk, fix-by
+        date and SLA status (breached, due soon, on track).
       inputs:
         projectKey:
           title: Project key
@@ -163,13 +173,10 @@ permissions:
           inScopeEUD: false
         - address: https://www.cisa.gov
           inScopeEUD: false
-    navigation:
-      - address: https://osv.dev
-        inScopeEUD: false
 
 app:
   runtime:
     name: nodejs22.x
     memoryMB: 256
     architecture: arm64
-  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
+  id: ari:cloud:ecosystem::app/c2fcce7d-c450-4d12-82ba-effc4c111101
