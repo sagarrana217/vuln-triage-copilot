@@ -1,0 +1,175 @@
+modules:
+  jira:issuePanel:
+    - key: vtc-issue-panel
+      resource: panel
+      resolver:
+        function: resolver
+      render: native
+      title: Vuln Triage
+      icon: resource:icons;shield.svg
+      viewportSize: large
+
+  jira:projectPage:
+    - key: vtc-project-page
+      resource: dashboard
+      resolver:
+        function: resolver
+      render: native
+      title: Vulnerability backlog
+      icon: resource:icons;shield.svg
+
+  rovo:agent:
+    - key: vtc-agent
+      name: Vuln Triage Copilot
+      description: Triages security issues in Jira. Scores CVEs and vulnerable packages, checks known exploitation, sets SLA deadlines and finds related work and runbooks.
+      icon: resource:icons;shield.svg
+      prompt: resource:agent-prompt;prompt.md
+      conversationStarters:
+        - Triage this issue
+        - Is CVE-2024-3094 known to be exploited?
+        - Which vulnerabilities in my project are past their SLA?
+        - Should I worry about lodash@4.17.20?
+      actions:
+        - vtc-analyse-issue
+        - vtc-apply-triage
+        - vtc-lookup-vulnerability
+        - vtc-sla-report
+      skills:
+        - vtc-triage-skill
+
+  rovo:skill:
+    - key: vtc-triage-skill
+      source:
+        dir: rovo-skills/vuln-triage
+      dependencies:
+        tools:
+          - vtc-analyse-issue
+          - vtc-apply-triage
+          - vtc-lookup-vulnerability
+          - vtc-sla-report
+
+  rovo:mcp:
+    - key: vtc-mcp
+      name: Vuln Triage Copilot
+      tools:
+        - vtc-analyse-issue
+        - vtc-lookup-vulnerability
+        - vtc-sla-report
+        - vtc-apply-triage
+
+  action:
+    - key: vtc-analyse-issue
+      name: Analyse vulnerability issue
+      function: analyseAction
+      actionVerb: GET
+      description: Reads a Jira issue, finds CVE/GHSA ids, CVSS vectors and versioned packages, and returns risk score, severity, priority, SLA, fix advice, related issues and runbooks.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key to triage, for example SEC-12.
+    - key: vtc-apply-triage
+      name: Apply triage to issue
+      function: applyAction
+      actionVerb: UPDATE
+      description: Writes the triage result to a Jira issue - adds vuln labels, sets priority and due date from the SLA policy, and posts an explanation comment.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: true
+          description: The Jira issue key to update, for example SEC-12.
+        addComment:
+          title: Add comment
+          type: boolean
+          required: false
+          description: Whether to post a comment explaining the score. Defaults to true.
+    - key: vtc-lookup-vulnerability
+      name: Look up vulnerability
+      function: lookupAction
+      actionVerb: GET
+      description: Looks up a CVE id, GHSA id or package with version (lodash@4.17.20, requests==2.19.1) on OSV.dev and the CISA KEV list. Returns CVSS, exploitation status and fixed versions.
+      inputs:
+        query:
+          title: Vulnerability or package
+          type: string
+          required: true
+          description: A CVE id, GHSA id or package with version, for example CVE-2021-44228 or lodash@4.17.20.
+    - key: vtc-sla-report
+      name: Vulnerability SLA report
+      function: slaAction
+      actionVerb: GET
+      description: Lists open vulnerability issues in a Jira project with risk, fix-by date and SLA status (breached, due soon, on track).
+      inputs:
+        projectKey:
+          title: Project key
+          type: string
+          required: true
+          description: The Jira project key, for example SEC.
+
+  trigger:
+    - key: vtc-issue-created
+      function: issueCreated
+      events:
+        - avi:jira:created:issue
+      filter:
+        ignoreSelf: true
+
+  scheduledTrigger:
+    - key: vtc-daily-watch
+      function: dailyWatch
+      interval: day
+
+  function:
+    - key: resolver
+      handler: index.resolverHandler
+    - key: analyseAction
+      handler: index.actionAnalyseIssue
+    - key: applyAction
+      handler: index.actionApplyTriage
+    - key: lookupAction
+      handler: index.actionLookupVulnerability
+    - key: slaAction
+      handler: index.actionSlaReport
+    - key: issueCreated
+      handler: index.onIssueCreated
+    - key: dailyWatch
+      handler: index.onSchedule
+      timeoutSeconds: 300
+
+resources:
+  - key: panel
+    path: src/frontend/panel.jsx
+  - key: dashboard
+    path: src/frontend/dashboard.jsx
+  - key: icons
+    path: static/icons
+  - key: agent-prompt
+    path: src/prompts
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+    - storage:app
+    - search:confluence
+    - read:confluence-content.summary
+  external:
+    fetch:
+      backend:
+        - address: https://api.osv.dev
+          inScopeEUD: false
+        - address: https://www.cisa.gov
+          inScopeEUD: false
+    navigation:
+      - address: https://osv.dev
+        inScopeEUD: false
+
+app:
+  runtime:
+    name: nodejs22.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/REPLACE-WITH-forge-register
