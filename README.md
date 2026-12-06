@@ -52,8 +52,8 @@ Then try it:
    > **Description:** The internet-facing payments API bundles org.apache.logging.log4j:log4j-core:2.14.1 (CVE-2021-44228).
 2. Open the issue and open the **Vuln Triage** panel (the shield icon under the issue title). You will see Critical, risk 100, Known exploited, and fix advice naming the lowest log4j-core version that fixes every advisory found.
 3. Press **Apply triage**. Labels, priority, due date and a comment are added.
-4. In the project sidebar open **Vulnerability backlog** to see all triaged items and edit the SLA policy.
-5. Open Rovo chat, pick the **Vuln Triage Copilot** agent and ask "Triage SEC-1" or "Should I worry about lodash@4.17.20?".
+4. In the project tabs (under **More** if hidden) open **Vulnerability backlog** to see all triaged items and edit the SLA policy.
+5. If your site has Rovo: open Rovo chat, pick the **Vuln Triage Copilot** agent and ask "Triage SEC-1" or "Should I worry about lodash@4.17.20?".
 
 The app calls only two external hosts: `api.osv.dev` (advisories) and `www.cisa.gov` (KEV feed). No issue content is sent to them. Only identifiers and package names/versions are sent.
 

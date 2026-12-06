@@ -6,7 +6,8 @@ Record the screen of a Jira Cloud developer site with the app installed. Use you
 - Project `SEC` with three issues:
   - SEC-1 "Log4j RCE in payments API": "The internet-facing payments API bundles org.apache.logging.log4j:log4j-core:2.14.1 (CVE-2021-44228)."
   - SEC-2 "Upgrade lodash in admin tool": "Internal only admin tool uses lodash@4.17.20."
-  - SEC-3 "Scanner: XZ backdoor": "Build image contains CVE-2024-3094." (create it about 3 weeks earlier, or edit the policy so it shows as breached)
+  - SEC-3 "Scanner: XZ backdoor": "Build image contains CVE-2024-3094."
+- To show an SLA breach: the test issues on thesagarrana were created on 6 Dec. If you record after 7 Dec, set the Critical SLA to 1 day on the SLA policy tab before recording, and set it back to 7 afterwards.
 - A Confluence page "Runbook: Log4j / JNDI injection" that mentions CVE-2021-44228 and CWE-502.
 
 ---
@@ -34,9 +35,9 @@ Say: "Same tool, different answer. This lodash issue is on an internal-only tool
 
 **2:10–2:40 — Project page**
 Open Vulnerability backlog.
-Say: "The project page shows every open vulnerability by risk, with live SLA status. One is already breached." Switch to the SLA policy tab. "The team sets its own deadlines. Known-exploited items are capped at 14 days."
+Say: "The project page shows every open vulnerability by risk, with live SLA status, including anything past its deadline." Switch to the SLA policy tab. "The team sets its own deadlines. Known-exploited items are capped at 14 days."
 
-**2:40–3:20 — Rovo agent**
+**2:40–3:20 — Rovo agent (SKIP unless Rovo is enabled on your site; if skipped, the video ends near 2:55)**
 Open Rovo chat and select Vuln Triage Copilot.
 - Type "What's overdue in SEC?" and show the answer.
 - Type "Is CVE-2024-3094 known to be exploited?" and show the answer.

@@ -1,9 +1,9 @@
 # Vuln Triage Copilot — Devpost write-up (draft)
 
-**Tagline:** Turn a CVE in a Jira ticket into a scored, explained, deadline-backed decision, in one panel or one Rovo chat.
+**Tagline:** Turn a CVE in a Jira ticket into a scored, explained, deadline-backed decision, right inside the Jira issue.
 
 **Category:** Apps for Software Teams
-**Bonus prizes:** Best Agents (Rovo/assignable agents). It also exposes its actions as a Forge MCP server.
+**Bonus prizes:** <!-- DECIDE before submitting: the Rovo agent and MCP server modules are built and deployed, but were NOT tested because the development site has no Rovo. Only enter a bonus you can show working in the video. -->
 
 ## Inspiration
 
@@ -25,7 +25,7 @@ It works in five places:
 
 1. **Issue panel**: the full triage with reasons and an Apply button.
 2. **Project page**: a vulnerability backlog ordered by risk, with live SLA status (breached, due soon, on track) and the SLA policy editor.
-3. **Rovo agent**: "Triage SEC-4", "Is CVE-2024-3094 exploited?", "What's overdue in SEC?". The agent uses four Forge actions and a Rovo skill, and it asks before changing anything.
+3. **Rovo agent**: "Triage SEC-4", "Is CVE-2024-3094 exploited?", "What's overdue in SEC?". The agent uses four Forge actions and a Rovo skill, and it asks before changing anything. (Requires Rovo on the site. Not demonstrated in the video.)
 4. **MCP server**: the same four actions exposed through `rovo:mcp`, so other agents can call them as tools.
 5. **Background**: new issues that mention a vulnerability are labelled automatically. A daily job refreshes the KEV list, escalates any open issue whose CVE has just been added to KEV, and labels SLA breaches.
 
@@ -70,8 +70,8 @@ It is a Forge app (manifest + Forge modules) that integrates with Jira (issue pa
 2. Create an issue: summary "Log4j RCE in payments API", description "The internet-facing payments API bundles org.apache.logging.log4j:log4j-core:2.14.1 (CVE-2021-44228)."
 3. Open the **Vuln Triage** issue panel. Expect: Critical, risk 100/100, Known exploited, and fix advice naming the log4j-core version that fixes all advisories found.
 4. Press **Apply triage** and check the labels, priority, due date and comment.
-5. Open **Vulnerability backlog** in the project sidebar.
-6. In Rovo chat choose **Vuln Triage Copilot** and ask "Triage <your issue key>" or "Should I worry about lodash@4.17.20?".
+5. Open **Vulnerability backlog** from the project tabs (it may be under **More**).
+6. Optional, needs a site with Rovo: in Rovo chat choose **Vuln Triage Copilot** and ask "Triage <your issue key>" or "Should I worry about lodash@4.17.20?".
 
 ## Built with
 
