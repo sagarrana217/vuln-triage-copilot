@@ -51,7 +51,7 @@ It is a Forge app (manifest + Forge modules) that integrates with Jira (issue pa
 - A risk score that explains itself: each factor is shown in the panel and posted in the Jira comment.
 - One set of actions serves the UI, the Rovo agent and MCP clients.
 - Advisory lookup by package version, not only by CVE id.
-- The daily KEV watch: when attackers start using a CVE in your backlog, the issue is re-prioritised without anyone noticing it first.
+- The daily KEV watch: when attackers start using a CVE in your backlog, the issue is re-prioritised without anyone having to spot the change.
 
 ## What we learned
 
@@ -68,7 +68,7 @@ It is a Forge app (manifest + Forge modules) that integrates with Jira (issue pa
 
 1. Install with the installation link: <!-- PASTE the link from developer.atlassian.com > Console > Vuln Triage Copilot > Distribution (copy icon) --> (Jira required; Confluence optional for runbook search). The app asks for Jira and Confluence access and calls only api.osv.dev and www.cisa.gov.
 2. Create an issue: summary "Log4j RCE in payments API", description "The internet-facing payments API bundles org.apache.logging.log4j:log4j-core:2.14.1 (CVE-2021-44228)."
-3. Open the **Vuln Triage** issue panel. Expect: Critical, risk 100/100, Known exploited, and fix advice naming the log4j-core version that fixes all advisories found.
+3. On the issue, click the apps icon under the title and choose **Vuln Triage** to open the panel. Expect: Critical, risk 100/100, Known exploited, and fix advice naming the log4j-core version that fixes all advisories found.
 4. Press **Apply triage** and check the labels, priority, due date and comment.
 5. Open **Vulnerability backlog** from the project tabs (it may be under **More**).
 6. Optional, needs a site with Rovo: in Rovo chat choose **Vuln Triage Copilot** and ask "Triage <your issue key>" or "Should I worry about lodash@4.17.20?".
