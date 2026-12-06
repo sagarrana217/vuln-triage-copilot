@@ -46,7 +46,7 @@ atlassian-forge, jira, confluence, rovo, javascript, react, osv, cisa-kev, cvss
 - GitHub repo: https://github.com/sagarrana217/vuln-triage-copilot
 
 **Video demo link**
-- **YOU:** the public YouTube link after you record and upload (script in `devpost\video-script.md`).
+- https://youtu.be/_ucfSl8vjY4
 
 ---
 
