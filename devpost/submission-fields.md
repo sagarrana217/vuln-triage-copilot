@@ -17,11 +17,17 @@ Vuln Triage Copilot
 Turn a CVE in a Jira ticket into a scored, explained, deadline-backed decision, right inside the Jira issue.
 ```
 
-**Thumbnail / gallery images** — upload from `devpost\screenshots\`:
-1. `01-issue-panel.jpg` — caption: *Issue panel: risk 100/100, known exploited, one upgrade that fixes all advisories*
-2. `02-triage-comment.jpg` — caption: *Apply triage writes priority, due date, labels and an explanation comment*
-3. `03-vulnerability-backlog.jpg` — caption: *Project page: vulnerability backlog ordered by risk with live SLA status*
-4. `04-sla-policy.jpg` — caption: *Team-editable SLA policy; known-exploited items capped at 14 days*
+**Thumbnail:** `devpost\promo\devpost_thumb.jpg` (1500x1000)
+
+**Gallery images** — upload from `devpost\promo\`, in this order:
+1. `devpost_thumb.jpg` — *Vuln Triage Copilot: CVE triage with context, right inside Jira*
+2. `features_card.jpg` — *What it does*
+3. `screenshot_1.jpg` — *Risk, priority and deadline in the issue*
+4. `screenshot_2.jpg` — *Every point of the score is explained*
+5. `screenshot_3.jpg` — *Advisories and context from your site*
+6. `screenshot_4.jpg` — *Apply the triage in one click*
+7. `screenshot_5.jpg` — *Context changes the answer*
+8. `screenshot_6.jpg` — *A vulnerability backlog ordered by risk*
 
 ---
 
@@ -37,7 +43,7 @@ atlassian-forge, jira, confluence, rovo, javascript, react, osv, cisa-kev, cvss
 
 **"Try it out" links**
 - **YOU:** the Forge installation link (developer.atlassian.com → Console → Vuln Triage Copilot → Distribution → copy icon).
-- Optional: GitHub repo URL, only if you decide to publish it.
+- GitHub repo: https://github.com/sagarrana217/vuln-triage-copilot
 
 **Video demo link**
 - **YOU:** the public YouTube link after you record and upload (script in `devpost\video-script.md`).

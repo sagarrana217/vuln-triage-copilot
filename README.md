@@ -1,5 +1,9 @@
 # Vuln Triage Copilot
 
+![Vuln Triage Copilot](devpost/promo/devpost_thumb.jpg)
+
+**Demo video (3 min):** https://youtu.be/_ucfSl8vjY4
+
 A Forge app for Jira and Rovo that turns a vulnerability report into a clear decision: how urgent it is, why, who else is affected, and what to fix by when.
 
 Built for **Codegeist 2026**, *Apps for Software Teams*. It also has a **Rovo agent with reusable actions and a skill**, and it exposes those actions as an **MCP server** (`rovo:mcp`).
