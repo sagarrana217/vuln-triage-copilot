@@ -74,8 +74,10 @@ export async function analyseIssue(issueKey, { who = 'user', withContext = true,
 
   if (persist && result.isVulnerability) {
     try {
-      await setIssueProperty(issue.key, storedSummary(result), who);
+      // The stored summary is app metadata, so it is written as the app.
+      await setIssueProperty(issue.key, storedSummary(result), 'app');
     } catch (e) {
+      console.warn('save property failed', issue.key, e.message);
       warnings.push('Could not save the triage result on the issue.');
     }
   }

@@ -21,7 +21,7 @@ const EXPLOIT_HINTS = [
 ];
 const EXPOSED_HINTS = [
   'internet-facing', 'internet facing', 'public-facing', 'public facing', 'exposed to the internet',
-  'production', 'prod ', 'customer-facing', 'customer facing', 'dmz', 'external',
+  'production', 'prod ', 'customer-facing', 'customer facing', 'dmz', 'publicly accessible',
 ];
 const INTERNAL_HINTS = [
   'internal only', 'not exposed', 'dev only', 'test environment', 'staging only', 'air-gapped', 'lab only',

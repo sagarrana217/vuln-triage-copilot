@@ -200,7 +200,6 @@ function App() {
   }
   return (
     <Stack space="space.200">
-      <Heading size="medium">Vulnerability backlog · {projectKey}</Heading>
       <Text>
         Issues labelled <Strong>vuln-triage</Strong>, ordered by open first, then risk. Deadlines are recalculated live
         from the current SLA policy.

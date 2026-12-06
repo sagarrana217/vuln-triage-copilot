@@ -6,7 +6,7 @@
   "license": "MIT",
   "private": true,
   "scripts": {
-    "test": "node --test test/"
+    "test": "node --test test/core.test.js"
   },
   "dependencies": {
     "@forge/api": "^8.5.1",

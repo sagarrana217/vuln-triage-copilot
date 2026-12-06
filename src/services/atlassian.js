@@ -4,6 +4,7 @@ import api, { route } from '@forge/api';
 import { adfToText } from '../core/extract.js';
 
 export const PROPERTY_KEY = 'vulnTriage';
+export const TRIAGE_COMMENT_MARKER = 'Triage by Vuln Triage Copilot';
 const actor = (who) => (who === 'app' ? api.asApp() : api.asUser());
 
 async function json(res, what) {
@@ -11,7 +12,8 @@ async function json(res, what) {
     const body = await res.text().catch(() => '');
     throw new Error(`${what} failed (${res.status}) ${body.slice(0, 200)}`);
   }
-  return res.status === 204 ? null : res.json();
+  const text = res.status === 204 ? '' : await res.text();
+  return text ? JSON.parse(text) : null;
 }
 
 export async function getIssue(issueKey, who = 'user') {
@@ -20,7 +22,13 @@ export async function getIssue(issueKey, who = 'user') {
   );
   const issue = await json(res, `Read issue ${issueKey}`);
   const f = issue.fields;
-  const comments = (f.comment?.comments || []).slice(-20).map((c) => adfToText(c.body)).join('\n');
+  // Skip the app's own triage comments so a re-analysis does not score its
+  // own explanation as new evidence.
+  const comments = (f.comment?.comments || [])
+    .slice(-20)
+    .map((c) => adfToText(c.body))
+    .filter((t) => !t.startsWith(TRIAGE_COMMENT_MARKER))
+    .join('\n');
   return {
     key: issue.key,
     id: issue.id,
