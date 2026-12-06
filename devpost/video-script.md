@@ -7,7 +7,7 @@ Record the screen of a Jira Cloud developer site with the app installed. Use you
   - SEC-1 "Log4j RCE in payments API": "The internet-facing payments API bundles org.apache.logging.log4j:log4j-core:2.14.1 (CVE-2021-44228)."
   - SEC-2 "Upgrade lodash in admin tool": "Internal only admin tool uses lodash@4.17.20."
   - SEC-3 "Scanner: XZ backdoor": "Build image contains CVE-2024-3094."
-- To show an SLA breach: the test issues on thesagarrana were created on 6 Dec. If you record after 7 Dec, set the Critical SLA to 1 day on the SLA policy tab before recording, and set it back to 7 afterwards.
+- To show an SLA breach: if your test issues are newer than the Critical deadline, set the Critical SLA to 1 day on the SLA policy tab before recording, and set it back to 7 afterwards.
 - A Confluence page "Runbook: Log4j / JNDI injection" that mentions CVE-2021-44228 and CWE-502.
 
 ---

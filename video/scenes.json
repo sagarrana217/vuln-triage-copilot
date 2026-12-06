@@ -1,0 +1,58 @@
+[
+  {"id": "s01", "kind": "card", "card": "title",
+   "say": "Security findings reach software teams as Jira tickets. Before anyone can fix one, someone has to look up the CVE, check whether attackers are using it, pick a priority, work out the deadline, and look for duplicates. Vuln Triage Copilot is a Forge app that does that work inside Jira."},
+
+  {"id": "s02", "kind": "shot", "img": "02-new-ticket.jpg", "crop": [240, 30, 1464, 710],
+   "boxes": [[268, 178, 880, 198], [1198, 250, 1374, 274]],
+   "say": "Here, a pen test finding is logged as a new ticket. It names a Log4j package version and a CVE. Seconds after the ticket is created, the app's trigger has already labelled it critical and known exploited."},
+
+  {"id": "s03", "kind": "shot", "img": "03-apps-menu.jpg", "crop": [240, 40, 1000, 462],
+   "boxes": [[303, 150, 410, 180]],
+   "say": "Open the Vuln Triage panel from the issue's apps menu."},
+
+  {"id": "s04", "kind": "shot", "img": "04-panel-top.jpg", "crop": [255, 395, 1005, 812],
+   "boxes": [[268, 460, 992, 530], [270, 542, 990, 604]],
+   "say": "It shows the severity, a risk score out of one hundred, the recommended priority, and a fix-by date from the team's policy. The suggested fix is one upgrade that closes all seven advisories found for this package, not only the famous one."},
+
+  {"id": "s05", "kind": "shot", "img": "05-why.jpg", "crop": [255, 300, 1005, 717],
+   "boxes": [[270, 490, 990, 588]],
+   "say": "Every point of the score is explained. The CVSS vector is calculated with the official formula. Then twenty points are added because the CVE is in the CISA known exploited catalogue, and ten because the ticket says the service is internet facing."},
+
+  {"id": "s06", "kind": "shot", "img": "06-advisories-context.jpg", "crop": [255, 330, 1005, 747],
+   "boxes": [[270, 566, 990, 748]],
+   "say": "Advisory data comes from OSV dot dev. The panel also brings in context from your own site. Two other Jira issues already mention this CVE, and a Confluence runbook covers this weakness."},
+
+  {"id": "s07", "kind": "shot", "img": "07-apply.jpg", "crop": [255, 200, 1005, 617],
+   "boxes": [[280, 530, 980, 559]],
+   "say": "One click applies the triage."},
+
+  {"id": "s08", "kind": "shot", "img": "08-applied-fields.jpg", "crop": [760, 60, 1464, 451],
+   "boxes": [[1040, 250, 1440, 376]],
+   "say": "The labels are kept, the priority becomes Highest, and the due date is set from the seven day SLA."},
+
+  {"id": "s09", "kind": "shot", "img": "09-comment.jpg", "crop": [255, 395, 1005, 812],
+   "boxes": [[282, 505, 992, 810]],
+   "say": "A comment records the score, the reasons, the fix and the related issues, so the whole team can see why."},
+
+  {"id": "s10", "kind": "shot", "img": "10-lodash.jpg", "crop": [255, 130, 1005, 547],
+   "boxes": [[270, 150, 990, 228], [270, 462, 990, 540]],
+   "say": "Context changes the answer. This ticket only names lodash version 4.17.20. The app finds four advisories from the version alone. Because the tool is internal only, the risk drops by fifteen points, and the deadline is ninety days."},
+
+  {"id": "s11", "kind": "shot", "img": "11-board.jpg", "crop": [250, 170, 960, 565],
+   "boxes": [[266, 205, 540, 732]],
+   "say": "On the board, every vulnerability ticket now carries its severity and exploitation labels."},
+
+  {"id": "s12", "kind": "shot", "img": "12-backlog.jpg", "crop": [255, 120, 1440, 780],
+   "boxes": [[272, 236, 832, 298]],
+   "say": "The project page lists open vulnerabilities by risk, with live SLA status, so leads can see what is overdue or due soon."},
+
+  {"id": "s13", "kind": "shot", "img": "13-policy.jpg", "crop": [255, 120, 1300, 700],
+   "boxes": [[272, 268, 923, 316]],
+   "say": "Teams set their own deadlines. Known exploited items are capped at fourteen days. A daily job refreshes the CISA catalogue, and re-prioritises any open issue whose CVE is newly added to it."},
+
+  {"id": "s14", "kind": "card", "card": "arch",
+   "say": "It runs entirely on Forge, using UI Kit, the Jira and Confluence APIs, an issue trigger, a scheduled job and Forge storage. Only vulnerability ids and package names leave Atlassian. The same logic is also packaged as Rovo agent actions and an MCP server."},
+
+  {"id": "s15", "kind": "card", "card": "end",
+   "say": "Vuln Triage Copilot. Context-aware vulnerability triage for Jira, built on Atlassian Forge."}
+]
