@@ -66,7 +66,7 @@ It is a Forge app (manifest + Forge modules) that integrates with Jira (issue pa
 
 ## Testing instructions for judges
 
-1. Install with the installation link (Jira required; Confluence optional).
+1. Install with the installation link: <!-- PASTE the link from developer.atlassian.com > Console > Vuln Triage Copilot > Distribution (copy icon) --> (Jira required; Confluence optional for runbook search). The app asks for Jira and Confluence access and calls only api.osv.dev and www.cisa.gov.
 2. Create an issue: summary "Log4j RCE in payments API", description "The internet-facing payments API bundles org.apache.logging.log4j:log4j-core:2.14.1 (CVE-2021-44228)."
 3. Open the **Vuln Triage** issue panel. Expect: Critical, risk 100/100, Known exploited, and fix advice naming the log4j-core version that fixes all advisories found.
 4. Press **Apply triage** and check the labels, priority, due date and comment.
