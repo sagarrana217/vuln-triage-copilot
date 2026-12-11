@@ -1,6 +1,6 @@
-"""Devpost main thumbnail (1500x1000, 3:2), dark security style.
+"""Devpost main thumbnail (1500x1000, 3:2) and YouTube thumbnail (1280x720), dark style.
 
-    python devpost/thumb.py   ->  devpost/promo/devpost_thumb.jpg
+    python devpost/thumb.py   ->  devpost/promo/devpost_thumb.jpg, devpost/promo/yt_thumbnail.jpg
 """
 import os
 from PIL import Image, ImageDraw, ImageFilter, ImageFont
@@ -31,7 +31,7 @@ def P(*v):
     return [int(x * S) for x in v]
 
 
-def backdrop():
+def backdrop(H=H):
     top, bot = (6, 11, 24), (16, 28, 58)
     im = Image.new("RGB", (W, H))
     d = ImageDraw.Draw(im)
@@ -77,11 +77,15 @@ def tag(d, x, y, text, col, size=24):
     return x + tw + 36
 
 
-def main():
-    im = backdrop()
+def render(yt=False):
+    global P
+    dy = -52 if yt else 0
+    P = (lambda *v: [int((x if i % 2 == 0 else x + dy) * S) for i, x in enumerate(v)])
+    im = backdrop(844 * S if yt else H)
     d = ImageDraw.Draw(im)
 
-    d.text(P(70, 58), "CODEGEIST 2026  ·  FORGE APP FOR JIRA", font=F(BOLD, 28), fill=SOFT)
+    if not yt:
+        d.text(P(70, 58), "CODEGEIST 2026  ·  FORGE APP FOR JIRA", font=F(BOLD, 28), fill=SOFT)
 
     tf = F(BLACK, 112)
     d.text(P(64, 92), "VULN TRIAGE", font=tf, fill=WHITE)
@@ -115,14 +119,16 @@ def main():
 
     # sources line
     x = 70
-    for text, col in [("OSV.dev advisories", BLUE), ("CISA KEV", RED), ("Your SLA policy", GREEN), ("Risk-ordered backlog", AMBER)]:
+    for text, col in ([] if yt else [("OSV.dev advisories", BLUE), ("CISA KEV", RED), ("Your SLA policy", GREEN), ("Risk-ordered backlog", AMBER)]):
         x = tag(d, x, 884, text, col, size=26) + 16
 
-    out = im.resize((1500, 1000), Image.LANCZOS)
-    path = os.path.join(ROOT, "devpost/promo/devpost_thumb.jpg")
+    size, name = ((1280, 720), "yt_thumbnail.jpg") if yt else ((1500, 1000), "devpost_thumb.jpg")
+    out = im.resize(size, Image.LANCZOS)
+    path = os.path.join(ROOT, "devpost/promo", name)
     out.save(path, quality=92)
     print(path, os.path.getsize(path))
 
 
 if __name__ == "__main__":
-    main()
+    render()
+    render(yt=True)
